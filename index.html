@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>آزمون ELBIN | شناخت نقش‌های تیمی</title>
+
+<!-- Telegram Mini App SDK -->
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+
+<!-- Tailwind CDN -->
+<script src="https://cdn.tailwindcss.com"></script>
+
+<!-- Vazirmatn Persian Font (CDN) -->
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" />
+
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        fontFamily: {
+          vazir: ['Vazirmatn', 'sans-serif']
+        },
+        colors: {
+          ink:   '#101B24',
+          paper: '#F3F5F6',
+          panel: '#FFFFFF',
+          line:  '#DDE3E6',
+          teal:  '#2F6F6B',
+          tealD: '#20504D',
+          amber: '#C98A2E',
+          amberD:'#9E6B1F',
+          alert: '#C4432B'
+        }
+      }
+    }
+  }
+</script>
+
+<style>
+  html, body { font-family: 'Vazirmatn', sans-serif; background:#F3F5F6; }
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-thumb { background: #C7CFD2; border-radius: 4px; }
+
+  /* tabular figures for numeric inputs so digits don't jitter */
+  .tab-num { font-variant-numeric: tabular-nums; }
+
+  .gauge-ring {
+    transition: stroke 300ms ease, stroke-dashoffset 300ms ease;
+  }
+
+  input[type=number]::-webkit-inner-spin-button,
+  input[type=number]::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+  input[type=number] { -moz-appearance: textfield; }
+
+  .fade-in { animation: fadeIn .4s ease both; }
+  @keyframes fadeIn { from { opacity:0; transform: translateY(6px);} to {opacity:1; transform:none;} }
+
+  .section-card { scroll-margin-top: 90px; }
+</style>
+</head>
+
+<body class="text-ink antialiased">
+
+  <!-- ===================== HEADER ===================== -->
+  <header class="bg-ink text-paper sticky top-0 z-30 shadow-md">
+    <div class="max-w-2xl mx-auto px-5 py-4 flex items-center justify-between">
+      <div>
+        <p class="text-[11px] tracking-widest text-amber font-bold">ELBIN &middot; آزمون نقش‌های تیمی</p>
+        <h1 class="text-lg font-black mt-0.5">پرسشنامه شناخت نقش تیمی</h1>
+      </div>
+      <div id="header-badge" class="text-left">
+        <div class="text-[10px] text-white/60">تکمیل‌شده</div>
+        <div id="progress-count" class="text-xl font-black text-amber tab-num">0/7</div>
+      </div>
+    </div>
+    <!-- progress bar -->
+    <div class="h-1 bg-white/10">
+      <div id="progress-bar" class="h-1 bg-amber transition-all duration-300" style="width:0%"></div>
+    </div>
+  </header>
+
+  <main class="max-w-2xl mx-auto px-4 pb-40 pt-6">
+
+    <!-- ===================== INTRO ===================== -->
+    <section class="bg-panel border border-line rounded-2xl p-5 mb-6 fade-in">
+      <h2 class="font-black text-base mb-2">راهنمای تکمیل پرسشنامه</h2>
+      <p class="text-sm leading-7 text-ink/80">
+        این پرسشنامه شامل <b>۷ بخش</b> است و هر بخش <b>۸ گویه</b> دارد. در هر بخش، امتیازهایی
+        که در اختیار دارید (روی‌هم‌رفته <b class="text-teal">دقیقاً ۱۰ امتیاز</b>) را بین گویه‌هایی که
+        بیشتر با شخصیت شما تطابق دارد، تقسیم کنید. لازم نیست به همه‌ی گویه‌های یک بخش
+        امتیاز بدهید؛ فقط مجموع نمرات هر بخش باید دقیقاً <b>۱۰</b> شود. حلقه‌ی کنار عنوان هر
+        بخش، میزان تعادل امتیازهای همان بخش را نشان می‌دهد.
+      </p>
+    </section>
+
+    <!-- ===================== STUDENT INFO ===================== -->
+    <section class="bg-panel border border-line rounded-2xl p-5 mb-6 fade-in">
+      <h2 class="font-black text-base mb-4 flex items-center gap-2">
+        <span class="w-6 h-6 rounded-full bg-teal text-white text-xs flex items-center justify-center font-bold">۱</span>
+        اطلاعات فردی
+      </h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div>
+          <label class="block text-xs font-bold text-ink/60 mb-1">نام و نام خانوادگی</label>
+          <input id="fullName" type="text" class="w-full border border-line rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-teal/40 focus:border-teal" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-ink/60 mb-1">شماره ملی / پرسنلی</label>
+          <input id="nationalId" type="text" inputmode="numeric" class="w-full border border-line rounded-xl px-3 py-2.5 text-sm tab-num focus:outline-none focus:ring-2 focus:ring-teal/40 focus:border-teal" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-ink/60 mb-1">نام سازمان</label>
+          <input id="organization" type="text" class="w-full border border-line rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-teal/40 focus:border-teal" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-ink/60 mb-1">سمت شغلی</label>
+          <input id="jobTitle" type="text" class="w-full border border-line rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-teal/40 focus:border-teal" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-ink/60 mb-1">عنوان دوره آموزشی</label>
+          <input id="courseTitle" type="text" class="w-full border border-line rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-teal/40 focus:border-teal" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-ink/60 mb-1">نام و نام خانوادگی استاد</label>
+          <input id="teacherName" type="text" class="w-full border border-line rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-teal/40 focus:border-teal" />
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== SECTIONS (rendered by JS) ===================== -->
+    <div id="sections-container"></div>
+
+    <!-- ===================== SUCCESS STATE ===================== -->
+    <section id="success-box" class="hidden bg-teal/10 border border-teal/30 rounded-2xl p-8 text-center fade-in">
+      <div class="w-14 h-14 mx-auto rounded-full bg-teal text-white flex items-center justify-center text-2xl mb-3">✓</div>
+      <h2 class="font-black text-lg text-tealD">با موفقیت ارسال شد، سپاس از شما 🙏</h2>
+      <p class="text-sm text-ink/70 mt-2">پاسخ‌های شما ثبت شد و نتیجه برای استاد ارسال گردید.</p>
+    </section>
+
+    <!-- ===================== ERROR BOX ===================== -->
+    <div id="error-box" class="hidden bg-alert/10 border border-alert/30 text-alert text-sm rounded-xl p-4 mb-6"></div>
+
+  </main>
+
+  <!-- ===================== STICKY FOOTER ===================== -->
+  <footer id="footer-bar" class="fixed bottom-0 inset-x-0 bg-panel border-t border-line shadow-[0_-4px_16px_rgba(0,0,0,0.06)] z-30">
+    <div class="max-w-2xl mx-auto px-4 py-3 flex items-center gap-3">
+      <div class="flex-1">
+        <div class="text-[11px] text-ink/50">وضعیت بخش‌ها</div>
+        <div class="text-sm font-bold" id="footer-status">۰ از ۷ بخش تکمیل شده</div>
+      </div>
+      <button id="submit-btn" disabled
+        class="px-6 py-3 rounded-xl bg-ink text-white text-sm font-bold disabled:opacity-30 disabled:cursor-not-allowed transition active:scale-95">
+        ثبت و ارسال پاسخ‌ها
+      </button>
+    </div>
+  </footer>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
