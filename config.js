@@ -8,7 +8,7 @@
 // =============================================================================
 
 // آدرس Web App که از گوگل اسکریپت گرفته‌اید (شکل صحیح: به .../exec ختم می‌شود)
-window.ELBIN_APPS_SCRIPT_URL = "https://script.google.com/macros/s/REPLACE_WITH_YOUR_DEPLOYMENT_ID/exec";
+window.ELBIN_APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbybOkWuhbNTWcWa2eKrHxD0QdJeJflgcF83h8vzcIEPAfDiC5WDAvvCDV1SqK-JDcWy/exec";
 
 // اگر در Code.gs مقدار SHARED_SECRET را در Script Properties تنظیم کرده‌اید،
 // همان مقدار دقیق را اینجا هم قرار دهید. در غیر این صورت خالی بگذارید.
